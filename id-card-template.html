@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ID Card Template</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#d9dae0;--blue:#2d56c4;--blue-d:#1d3f9e;--reel:#2c4aa8;--reel-d:#1f3680}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);font-family:'Poppins',system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage{position:relative;width:100%;height:100%;min-height:520px;overflow:hidden}
+.hint{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:13px;color:#555a6b}
+
+/* cord */
+#cord{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+#cord path{fill:none;stroke:#aeb4c4;stroke-width:2.5;stroke-linecap:round}
+
+/* reel */
+.reel{position:absolute;width:74px;height:74px;border-radius:50%;z-index:2;
+  background:radial-gradient(circle at 35% 30%,#4468d0,var(--reel) 55%,var(--reel-d));
+  box-shadow:0 8px 14px #0003,inset 0 0 0 5px #ffffff14}
+.reel::after{content:"";position:absolute;inset:18px;border-radius:50%;box-shadow:inset 0 0 0 3px #ffffff22,inset 0 3px 6px #0004}
+.reel-clip{position:absolute;width:10px;height:20px;border-radius:4px;background:#8d96b0;z-index:2}
+
+/* card */
+.card{position:absolute;width:340px;height:214px;z-index:3;border-radius:18px;cursor:grab;
+  transform-origin:24px 24px;will-change:transform;
+  background:linear-gradient(135deg,var(--blue),var(--blue-d));
+  box-shadow:0 2px 0 #14308a,0 14px 26px #0004;overflow:hidden;color:#fff}
+.card.drag{cursor:grabbing}
+.card .hole{position:absolute;left:17px;top:17px;width:14px;height:14px;border-radius:50%;background:var(--bg);box-shadow:inset 0 2px 3px #0005;z-index:5}
+.card .bldg{position:absolute;left:0;bottom:0;width:62%;height:100%;opacity:.22}
+.card .circle{position:absolute;right:-40px;top:-30px;width:250px;height:250px;border-radius:50%;background:#ffffff0f}
+.card .brand{position:absolute;left:50px;top:20px;font-size:9px;opacity:.8;letter-spacing:.05em}
+.card .title{position:absolute;left:30px;top:72px}
+.card .title h1{font-size:36px;font-weight:800;line-height:.95;letter-spacing:-.01em}
+.card .title p{font-size:12px;font-weight:400;margin-top:6px;opacity:.9}
+.card .role{font-size:11px;opacity:.85;margin-top:2px}
+.card .logo{position:absolute;left:30px;bottom:34px;width:28px}
+.card .fine{position:absolute;left:30px;bottom:12px;font-size:6px;opacity:.7;line-height:1.5}
+.card .photo{position:absolute;right:0;bottom:0;width:48%;height:92%;
+  background:linear-gradient(180deg,#9ec5ee,#7fb0e3);border-radius:46% 0 0 0/22% 0 0 0;overflow:hidden}
+.card .photo img{width:100%;height:100%;object-fit:cover;object-position:top}
+.card .photo svg{width:100%;height:100%}
+.card .shine{position:absolute;inset:0;background:linear-gradient(115deg,#fff0 40%,#ffffff1c 50%,#fff0 60%);pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <svg id="cord"><path id="cordPath" d=""/></svg>
+  <div class="reel" id="reel"></div>
+  <div class="reel-clip" id="clip"></div>
+
+  <div class="card" id="card" aria-label="ID card. Drag to move it around.">
+    <div class="hole"></div>
+    <svg class="bldg" viewBox="0 0 200 214" preserveAspectRatio="none"><polygon fill="#fff" points="20,214 20,60 90,20 150,40 150,214"/><g stroke="#2d56c4" stroke-width="2"><path d="M45 214V50M70 214V35M95 214V28M120 214V40"/><path d="M20 90H150M20 125H150M20 160H150M20 195H150"/></g></svg>
+    <div class="circle"></div>
+    <div class="brand">YOUR NAME</div>
+    <div class="title">
+      <h1>ID CARD<br>MOCKUP</h1>
+      <p class="role">Graphic Designer</p>
+    </div>
+    <!-- logo mark: replace with your own -->
+    <svg class="logo" viewBox="0 0 40 40"><path fill="#fff" d="M8 30c4-1 6-6 9-10 2-3 6-3 8-1l-5 3c-2 1-3 4-5 6-2 3-5 4-7 2zM24 10a4 4 0 1 1 0 .1z"/></svg>
+    <div class="fine">ID No. 0000 0000<br>yourname@email.com<br>www.yourwebsite.com</div>
+    <!-- PHOTO: replace the svg with <img src="your-photo.png" alt="Your name"> (transparent PNG works best) -->
+    <div class="photo">
+      <svg viewBox="0 0 100 120" preserveAspectRatio="xMidYMax slice"><circle cx="52" cy="38" r="17" fill="#e7c3ab"/><path d="M34 34c2-18 32-22 36-2-6-8-24-10-36 2z" fill="#4a3426"/><path d="M12 120c2-34 18-44 40-44s38 10 40 44z" fill="#b5d4ee"/><path d="M42 78l10 22 10-22z" fill="#fff"/></svg>
+    </div>
+    <div class="shine"></div>
+  </div>
+
+  <p class="hint">Drag the card. It slides around the clip and the reel pulls it back.</p>
+</div>
+
+<script>
+(() => {
+  const stage = document.getElementById('stage');
+  const card  = document.getElementById('card');
+  const reel  = document.getElementById('reel');
+  const clip  = document.getElementById('clip');
+  const path  = document.getElementById('cordPath');
+  const HOLE = {x:24, y:24};            // attach point inside the card (matches transform-origin)
+  const REST_ANGLE = -22;               // resting tilt in degrees
+  const MAX_LEN = 380;                  // how far the cord can pull out
+  const K = 0.014, DAMP = 0.93;         // reel pull strength and friction
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let A, R;                             // anchor (reel) and rest point of the card hole
+  let P = {x:0,y:0}, V = {x:0,y:0};     // current hole position and velocity
+  let ang = REST_ANGLE, angV = 0;
+  let dragging = false, grab = {x:0,y:0}, last = null, t = 0;
+
+  function layout(){
+    const w = stage.clientWidth, h = stage.clientHeight;
+    A = {x: Math.max(110, w*0.32), y: 100};
+    R = {x: A.x + 10, y: A.y + Math.min(190, h*0.3)};
+    reel.style.left = (A.x-37)+'px'; reel.style.top = (A.y-37)+'px';
+    clip.style.left = (A.x-5)+'px';  clip.style.top  = (A.y+28)+'px';
+    if(!dragging && !last){ P = {...R}; }
+  }
+
+  function render(){
+    card.style.left = (P.x-HOLE.x)+'px';
+    card.style.top  = (P.y-HOLE.y)+'px';
+    card.style.transform = `rotate(${ang}deg)`;
+    const sx = A.x, sy = A.y+46;
+    const dx = P.x-sx, dy = P.y-sy, d = Math.hypot(dx,dy);
+    const sag = Math.max(0, 40 - d*0.2);           // cord sags when slack
+    const mx = (sx+P.x)/2 + sag*0.4, my = (sy+P.y)/2 + sag;
+    path.setAttribute('d', `M${sx} ${sy} Q${mx} ${my} ${P.x} ${P.y}`);
+  }
+
+  function constrain(){
+    const dx = P.x-A.x, dy = P.y-A.y, d = Math.hypot(dx,dy);
+    if(d > MAX_LEN){ P.x = A.x + dx/d*MAX_LEN; P.y = A.y + dy/d*MAX_LEN; }
+    const w = stage.clientWidth, h = stage.clientHeight;
+    P.x = Math.min(Math.max(P.x, 10), w-10); P.y = Math.min(Math.max(P.y, 10), h-10);
+  }
+
+  function tick(){
+    t += 0.016;
+    if(!dragging && !still){
+      V.x += (R.x-P.x)*K + Math.sin(t*0.9)*0.012;   // reel pull + tiny idle sway
+      V.y += (R.y-P.y)*K + Math.cos(t*0.7)*0.010;
+      V.x *= DAMP; V.y *= DAMP;
+      P.x += V.x; P.y += V.y;
+      constrain();
+    }
+    // card trails the cord: its angle follows the pull direction and speed
+    const lean = Math.max(-35, Math.min(35, (P.x-R.x)*0.10 + V.x*0.9));
+    angV += ((REST_ANGLE + lean) - ang)*0.08;
+    angV *= 0.86;
+    if(!still) ang += angV; else ang = REST_ANGLE;
+    render();
+    requestAnimationFrame(tick);
+  }
+
+  card.addEventListener('pointerdown', e => {
+    dragging = true; card.classList.add('drag'); card.setPointerCapture(e.pointerId);
+    const r = stage.getBoundingClientRect();
+    // grab offset measured from the hole so rotation does not make the card jump
+    grab = {x: e.clientX-r.left-P.x, y: e.clientY-r.top-P.y};
+    last = {x:P.x, y:P.y}; V = {x:0,y:0};
+  });
+  card.addEventListener('pointermove', e => {
+    if(!dragging) return;
+    const r = stage.getBoundingClientRect();
+    const nx = e.clientX-r.left-grab.x, ny = e.clientY-r.top-grab.y;
+    V = {x:(nx-last.x)*0.6 + V.x*0.4, y:(ny-last.y)*0.6 + V.y*0.4};
+    P.x = nx; P.y = ny; last = {x:nx,y:ny}; constrain();
+  });
+  const end = e => { if(!dragging) return; dragging = false; card.classList.remove('drag'); };
+  card.addEventListener('pointerup', end);
+  card.addEventListener('pointercancel', end);
+
+  addEventListener('resize', layout);
+  layout(); P = {...R};
+  // small intro swing so people see it is movable
+  if(!still){ P.x += 90; P.y += 40; }
+  tick();
+})();
+</script>
+</body>
+</html>

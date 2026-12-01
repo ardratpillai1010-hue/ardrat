@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experience Results</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ===== COPY FROM HERE (CSS) ===== */
+.xp{--navy:#1b3a7a;--ink:#14285c;--paper:#f3f3f5;--lilac:#c9bdf2;--pink:#e6399b;--good:#1f8a4c;--bad:#c0392b;
+  font-family:'Lora',Georgia,serif;color:var(--ink);background:var(--paper);border:1px solid var(--lilac);
+  border-radius:6px;padding:clamp(16px,4vw,40px);max-width:1000px;margin:24px auto}
+.xp h2,.xp h3,.xp .num{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;letter-spacing:.02em;line-height:1}
+.xp h2{font-size:clamp(32px,6vw,56px)}
+.xp h3{font-size:clamp(18px,2.6vw,24px);margin:28px 0 12px}
+.xp .sub{font-size:13px;opacity:.75;margin-top:6px}
+.xp .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:22px}
+.xp .kpi{background:var(--navy);color:#fff;border-radius:8px;padding:14px 16px}
+.xp .kpi .num{font-size:clamp(28px,4.6vw,42px);display:block}
+.xp .kpi small{font:600 12px sans-serif;opacity:.85}
+.xp .bars{display:grid;gap:12px}
+.xp .bar{display:grid;grid-template-columns:minmax(110px,170px) 1fr auto;gap:10px;align-items:center;font-size:14px}
+.xp .track{background:#dfe2ee;border-radius:5px;height:22px;overflow:hidden}
+.xp .fill{height:100%;background:var(--navy);border-radius:5px;min-width:3px}
+.xp .bar b{font:700 13px sans-serif;min-width:64px;text-align:right}
+.xp .tablewrap{overflow-x:auto}
+.xp table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+.xp th{font:700 12px sans-serif;text-align:left;padding:8px;border-bottom:2px solid var(--navy)}
+.xp td{padding:9px 8px;border-bottom:1px solid #d5d8e6;vertical-align:top}
+.xp td.n{text-align:right;font-variant-numeric:tabular-nums}
+.xp .up{color:var(--good);font-weight:700}.xp .down{color:var(--bad);font-weight:700}
+.xp .acc small{display:block;opacity:.65;font-size:11px}
+.xp .hl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.xp .hl div{border-left:4px solid var(--pink);background:#fff;padding:10px 14px;font-size:14px;line-height:1.5}
+.xp .note{font-size:11px;opacity:.65;margin-top:18px}
+/* ===== END CSS ===== */
+</style>
+</head>
+<body style="background:#d9dbe3;padding:12px">
+
+<!-- ===== COPY FROM HERE (HTML) ===== -->
+<section class="xp" id="xp-results">
+  <h2>Results I've Delivered</h2>
+  <p class="sub">Instagram performance across 5 client accounts · last 90 days (25 Aug – 22 Nov 2026) · source: Instagram Insights</p>
+
+  <div class="kpis" id="xp-kpis"></div>
+
+  <h3>Total views per account</h3>
+  <div class="bars" id="xp-bars-views"></div>
+
+  <h3>Net new followers per account</h3>
+  <div class="bars" id="xp-bars-net"></div>
+
+  <h3>Full breakdown</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Account</th><th>Followers</th><th>Views</th><th>Viewers</th><th>Net followers</th><th>Top post seen</th></tr></thead>
+    <tbody id="xp-rows"></tbody>
+  </table></div>
+
+  <h3>Highlights</h3>
+  <div class="hl">
+    <div><b>1M+ views on a single reel</b> for Kreative Sparkz, with 25K likes and 1.4L shares.</div>
+    <div><b>+1,606% views</b> and +136 followers in 90 days for Swarnaloom (new account, 22 posts).</div>
+    <div><b>+596 followers</b> and views up 524% for Kreative Sparkz.</div>
+    <div><b>2.2M+ total views</b> across all five accounts.</div>
+  </div>
+
+  <p class="note">L = lakh (1L = 100,000).</p>
+</section>
+
+<script>
+/* EDIT YOUR NUMBERS HERE */
+const accounts = [
+  {name:"Kreative Sparkz Ad Media", niche:"Marketing agency", followers:4709, fChg:"+14.5%", views:1129699, vChg:524.5, viewers:867906, net:596, top:"10L (1M)"},
+  {name:"Swarnaloom", niche:"Sarees / fashion", followers:153, fChg:"+800%", views:640773, vChg:1605.9, viewers:426934, net:136, top:"10.3K"},
+  {name:"Fascia Skin & Hair Clinic", niche:"Dermatology", followers:1429, fChg:"+0.3%", views:168882, vChg:4.5, viewers:34942, net:4, top:"46.9K"},
+  {name:"Indyu Skin Clinic", niche:"Dermatology", followers:15954, fChg:"+0.1%", views:158547, vChg:37.7, viewers:22741, net:22, top:"8.9K"},
+  {name:"Edison's Siddha Vaidyasala", niche:"Ayurveda / wellness", followers:618, fChg:"+8.6%", views:131817, vChg:null, viewers:61162, net:49, top:"1.6K"}
+];
+const fmt = n => n.toLocaleString('en-IN');
+const short = n => n>=1e6 ? (n/1e6).toFixed(2)+"M" : n>=1e3 ? Math.round(n/1e3)+"K" : n;
+const sign = n => (n>0?"+":"")+fmt(n);
+const totalViews = accounts.reduce((a,x)=>a+x.views,0);
+const totalNet = accounts.reduce((a,x)=>a+x.net,0);
+
+document.getElementById('xp-kpis').innerHTML = [
+  [short(totalViews),"total views (90 days)"],
+  [sign(totalNet),"net new followers"],
+  [accounts.length,"client accounts managed"],
+  ["1M+","best single reel"]
+].map(k=>`<div class="kpi"><span class="num">${k[0]}</span><small>${k[1]}</small></div>`).join('');
+
+function bars(id,key,color){
+  const max = Math.max(...accounts.map(a=>Math.abs(a[key])));
+  document.getElementById(id).innerHTML = accounts.map(a=>{
+    const w = Math.max(1,Math.abs(a[key])/max*100);
+    const bg = a[key]<0 ? 'var(--bad)' : color;
+    return `<div class="bar"><span>${a.name}</span><div class="track"><div class="fill" style="width:${w}%;background:${bg}"></div></div><b>${key==='views'?short(a[key]):sign(a[key])}</b></div>`;
+  }).join('');
+}
+bars('xp-bars-views','views','var(--navy)');
+bars('xp-bars-net','net','var(--pink)');
+
+document.getElementById('xp-rows').innerHTML = accounts.map(a=>{
+  const followers = String(a.fChg).replace('-','+');
+  return `<tr><td class="acc">${a.name}<small>${a.niche}</small></td><td class="n">${fmt(a.followers)}<br><small>${followers}</small></td><td class="n">${fmt(a.views)}</td><td class="n">${fmt(a.viewers)}</td><td class="n"><span class="up">+${fmt(Math.abs(a.net))}</span></td><td class="n">${a.top}</td></tr>`;
+}).join('');
+</script>
+<!-- ===== END HTML ===== -->
+</body>
+</html>
